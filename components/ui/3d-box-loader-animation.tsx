@@ -15,7 +15,8 @@ const Loader = ({ backgroundColor = '#e5e7eb' }: { backgroundColor?: string }) =
     }
     @media (max-width: 480px) {
       .loader {
-        zoom: 0.44;
+        transform: scale(0.44);
+        transform-origin: center center;
       }
     }
     .loader:before, .loader:after {
