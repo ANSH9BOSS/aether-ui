@@ -1,5 +1,5 @@
 /* eslint-disable react/no-unknown-property */
-import { useEffect, useMemo, useRef, useState, Suspense } from 'react';
+import React, { useEffect, useMemo, useRef, useState, Suspense, Component, ErrorInfo, ReactNode } from 'react';
 import { Canvas, extend, useFrame } from '@react-three/fiber';
 import { useGLTF, useTexture, Environment, Lightformer } from '@react-three/drei';
 import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphericalJoint } from '@react-three/rapier';
@@ -15,17 +15,55 @@ import './lanyard.css';
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 
-// 1x1 transparent pixel — lets useTexture be called unconditionally when a
-// front/back image isn't supplied.
 const BLANK_PIXEL =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
 
-// The card model's front face is UV-mapped to the LEFT half of the texture
-// atlas and the back face to the RIGHT half (measured from card.glb). Each
-// custom image is composited into its own half so the two faces render
-// independently, aspect-preserving (no stretching).
 const FRONT_UV_RECT = { x: 0, y: 0, w: 0.5, h: 0.755 };
 const BACK_UV_RECT = { x: 0.5, y: 0, w: 0.5, h: 0.757 };
+
+interface ErrorBoundaryProps {
+  children?: ReactNode;
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+  error: Error | null;
+}
+
+class LanyardErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  public state: ErrorBoundaryState = {
+    hasError: false,
+    error: null
+  };
+
+  public static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return { hasError: true, error };
+  }
+
+  public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.error("Lanyard error boundary caught crash:", error, errorInfo);
+  }
+
+  public render() {
+    if (this.state.hasError) {
+      return (
+        <div className="w-full h-full min-h-[450px] flex flex-col items-center justify-center bg-[#0a0a0a] border border-neutral-800 rounded-3xl p-6 text-center select-none">
+          <div className="text-purple-500 font-bold mb-2">3D Physics Simulation Standby</div>
+          <p className="text-neutral-400 text-xs max-w-sm mb-6">
+            WebGL is loading or Rapier Physics is currently initializing.
+          </p>
+          <div className="relative w-48 h-72 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl flex flex-col items-center justify-between p-6 shadow-2xl animate-pulse border border-white/10">
+            <div className="w-8 h-8 rounded-full bg-white/20 self-start" />
+            <span className="text-white font-mono font-black text-xl tracking-wider uppercase italic">Aether</span>
+            <div className="w-12 h-2 rounded bg-white/20 self-end" />
+          </div>
+        </div>
+      );
+    }
+
+    return this.state.children;
+  }
+}
 
 export interface LanyardProps {
   position?: [number, number, number];
@@ -39,7 +77,7 @@ export interface LanyardProps {
   lanyardWidth?: number;
 }
 
-export function Lanyard({
+function LanyardCanvas({
   position = [0, 0, 30],
   gravity = [0, -40, 0],
   fov = 20,
@@ -111,6 +149,14 @@ export function Lanyard({
         </Suspense>
       </Canvas>
     </div>
+  );
+}
+
+export function Lanyard(props: LanyardProps) {
+  return (
+    <LanyardErrorBoundary>
+      <LanyardCanvas {...props} />
+    </LanyardErrorBoundary>
   );
 }
 
@@ -194,8 +240,6 @@ function Band({
     return backTexObj as any;
   }, [backTexObj]);
 
-  // Composite the front/back images into the card's texture atlas (front = left
-  // half, back = right half). Each image is drawn aspect-preserving (no stretch).
   const cardMap = useMemo(() => {
     const baseMap = materials?.base?.map;
     if (!baseMap) return null;
@@ -211,7 +255,6 @@ function Band({
     const ctx = canvas.getContext('2d');
     if (!ctx) return baseMap;
     
-    // Keep the original baked atlas for the card edges and any untouched face.
     ctx.drawImage(baseImg, 0, 0, W, H);
 
     const drawFitted = (img: HTMLImageElement, rect: typeof FRONT_UV_RECT) => {
@@ -272,19 +315,34 @@ function Band({
       dir.copy(vec).sub(state.camera.position).normalize();
       vec.add(dir.multiplyScalar(state.camera.position.length()));
       [card, j1, j2, j3, fixed].forEach(ref => ref.current?.wakeUp());
-      card.current?.setNextKinematicTranslation({ x: vec.x - dragged.x, y: vec.y - dragged.y, z: vec.z - dragged.z });
+      if (card.current && typeof card.current.translation === 'function') {
+        card.current.setNextKinematicTranslation({ x: vec.x - dragged.x, y: vec.y - dragged.y, z: vec.z - dragged.z });
+      }
     }
     if (fixed.current) {
       [j1, j2].forEach(ref => {
         if (!ref.current) return;
-        if (!ref.current.lerped) ref.current.lerped = new THREE.Vector3().copy(ref.current.translation());
-        const clampedDistance = Math.max(0.1, Math.min(1, ref.current.lerped.distanceTo(ref.current.translation())));
-        ref.current.lerped.lerp(
-          ref.current.translation(),
-          delta * (minSpeed + clampedDistance * (maxSpeed - minSpeed))
-        );
+        if (!ref.current.lerped) {
+          if (typeof ref.current.translation === 'function') {
+            ref.current.lerped = new THREE.Vector3().copy(ref.current.translation());
+          } else {
+            ref.current.lerped = new THREE.Vector3();
+          }
+        }
+        if (typeof ref.current.translation === 'function') {
+          const clampedDistance = Math.max(0.1, Math.min(1, ref.current.lerped.distanceTo(ref.current.translation())));
+          ref.current.lerped.lerp(
+            ref.current.translation(),
+            delta * (minSpeed + clampedDistance * (maxSpeed - minSpeed))
+          );
+        }
       });
-      if (j3.current && j2.current && j1.current && fixed.current) {
+      if (
+        j3.current && typeof j3.current.translation === 'function' &&
+        j2.current && typeof j2.current.translation === 'function' &&
+        j1.current && typeof j1.current.translation === 'function' &&
+        fixed.current && typeof fixed.current.translation === 'function'
+      ) {
         curve.points[0].copy(j3.current.translation());
         curve.points[1].copy(j2.current.lerped || new THREE.Vector3());
         curve.points[2].copy(j1.current.lerped || new THREE.Vector3());
@@ -293,9 +351,10 @@ function Band({
           band.current.geometry.setPoints(curve.getPoints(isMobile ? 16 : 32));
         }
       }
-      if (card.current) {
+      if (card.current && typeof card.current.angvel === 'function' && typeof card.current.rotation === 'function') {
         ang.copy(card.current.angvel());
-        rot.copy(card.current.rotation());
+        const rapierRot = card.current.rotation();
+        rot.set(rapierRot.x, rapierRot.y, rapierRot.z);
         card.current.setAngvel({ x: ang.x, y: ang.y - rot.y * 0.25, z: ang.z });
       }
     }
@@ -332,12 +391,18 @@ function Band({
             onPointerOver={() => hover(true)}
             onPointerOut={() => hover(false)}
             onPointerUp={e => {
-              (e.target as HTMLElement).releasePointerCapture(e.pointerId);
+              try {
+                (e.target as HTMLElement).releasePointerCapture(e.pointerId);
+              } catch (err) {}
               drag(false);
             }}
             onPointerDown={e => {
-              (e.target as HTMLElement).setPointerCapture(e.pointerId);
-              drag(new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation())));
+              try {
+                (e.target as HTMLElement).setPointerCapture(e.pointerId);
+              } catch (err) {}
+              if (card.current && typeof card.current.translation === 'function') {
+                drag(new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation())));
+              }
             }}
           >
             {nodes?.card && (

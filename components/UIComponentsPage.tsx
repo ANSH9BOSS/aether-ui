@@ -25,6 +25,14 @@ import { ASCIIText } from './ui/ascii-text';
 import CardSwap, { Card } from './ui/card-swap';
 import { Lanyard } from './ui/lanyard';
 import { SpiralAnimation } from './ui/spiral-animation';
+import Strands from './ui/strands';
+import BorderGlow from './ui/border-glow';
+import Lightfall from './ui/lightfall';
+import { ScrollBasedVelocity } from './ui/scroll-based-velocity';
+import { LetterCascade } from './ui/letter-cascade';
+import { TextRepel } from './ui/text-repel';
+import KineticTextReveal from './ui/kinetic-text-reveal';
+import CursorDrivenParticleTypography from './ui/cursor-driven-particle-typography';
 
 interface UIComponentDefinition {
   id: string;
@@ -89,7 +97,7 @@ const UI_COMPONENTS_DATA: UIComponentDefinition[] = [
     category: 'Text Effects',
     difficulty: 'Elite',
     controls: [
-      { label: 'Text string', type: 'text', key: 'text', defaultValue: 'Aethr Ui' },
+      { label: 'Text string', type: 'text', key: 'text', defaultValue: 'Aether UI' },
       { label: 'Wave distortion', type: 'boolean', key: 'enableWaves', defaultValue: true },
     ],
     codeSnippet: `import { ASCIIText } from './ui/ascii-text';\n\nexport default function App() {\n  return (\n    <div className="relative w-full h-80 bg-black overflow-hidden">\n      <ASCIIText \n        text="PORTFOLIO"\n        enableWaves={true}\n        asciiFontSize={8}\n      />\n    </div>\n  );\n}`,
@@ -123,6 +131,119 @@ const UI_COMPONENTS_DATA: UIComponentDefinition[] = [
     difficulty: 'Advanced',
     controls: [],
     codeSnippet: `import { SpiralAnimation } from './ui/spiral-animation';\n\nexport default function App() {\n  return (\n    <div className="absolute inset-0 z-0 bg-black">\n      <SpiralAnimation />\n    </div>\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'strands',
+    title: 'WebGL Luminous Strands',
+    description: 'Luminous strands animated with ripples, customizable color cycles, and glass ball refraction options.',
+    category: 'Canvas Effects',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Strand Count', type: 'number', key: 'count', min: 1, max: 12, step: 1, defaultValue: 3 },
+      { label: 'Speed', type: 'number', key: 'speed', min: 0.1, max: 2, step: 0.1, defaultValue: 0.5 },
+      { label: 'Thickness', type: 'number', key: 'thickness', min: 0.1, max: 2, step: 0.1, defaultValue: 0.7 },
+      { label: 'Glass Sphere Refraction', type: 'boolean', key: 'glass', defaultValue: false },
+    ],
+    codeSnippet: `import Strands from './ui/strands';\n\nexport default function App() {\n  return (\n    <div className="w-full h-[400px] relative bg-black">\n      <Strands\n        colors={["#FF4242", "#7C3AED", "#06B6D4"]}\n        count={3}\n        speed={0.5}\n        thickness={0.7}\n        glass={false}\n      />\n    </div>\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'border-glow',
+    title: 'Interactive Border Glow Card',
+    description: 'An interactive card layout displaying custom border glow animations and mesh gradient effects reacting to pointer proximity.',
+    category: 'Interactives',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Edge Sensitivity', type: 'number', key: 'edgeSensitivity', min: 10, max: 80, step: 5, defaultValue: 30 },
+      { label: 'Glow Radius (px)', type: 'number', key: 'glowRadius', min: 10, max: 100, step: 5, defaultValue: 40 },
+      { label: 'Glow Intensity', type: 'number', key: 'glowIntensity', min: 0.1, max: 3, step: 0.1, defaultValue: 1.0 },
+    ],
+    codeSnippet: `import BorderGlow from './ui/border-glow';\n\nexport default function App() {\n  return (\n    <BorderGlow\n      edgeSensitivity={30}\n      glowColor="40 80 80"\n      backgroundColor="#120F17"\n      borderRadius={28}\n      glowRadius={40}\n      glowIntensity={1.0}\n      colors={['#c084fc', '#f472b6', '#38bdf8']}\n    >\n      <div className="p-8 text-white text-center">\n        <h2 className="text-xl font-bold">Interactive Card</h2>\n        <p className="text-sm text-neutral-400 mt-2">Hover near the edges to see the border glow.</p>\n      </div>\n    </BorderGlow>\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'lightfall',
+    title: 'WebGL Lightfall Tunnel',
+    description: 'Immersive tunnel waterfall of falling light streaks responding dynamically to cursor movements and custom colors.',
+    category: 'Canvas Effects',
+    difficulty: 'Elite',
+    controls: [
+      { label: 'Streak Count', type: 'number', key: 'streakCount', min: 1, max: 16, step: 1, defaultValue: 8 },
+      { label: 'Speed', type: 'number', key: 'speed', min: 0.1, max: 3, step: 0.1, defaultValue: 1.0 },
+      { label: 'Streak Width', type: 'number', key: 'streakWidth', min: 0.5, max: 4, step: 0.5, defaultValue: 1.0 },
+    ],
+    codeSnippet: `import Lightfall from './ui/lightfall';\n\nexport default function App() {\n  return (\n    <div className="w-full h-[400px] relative bg-black">\n      <Lightfall\n        colors={['#A6C8FF', '#5227FF', '#FF9FFC']}\n        backgroundColor="#0A29FF"\n        speed={1}\n        streakCount={8}\n        streakWidth={1}\n      />\n    </div>\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'scroll-based-velocity',
+    title: 'Parallax Velocity Scroll',
+    description: 'Dual-track scrolling text that speeds up or changes direction dynamically based on layout/page scroll velocity.',
+    category: 'Interactives',
+    difficulty: 'Basic',
+    controls: [
+      { label: 'Default Velocity', type: 'number', key: 'default_velocity', min: 1, max: 20, step: 1, defaultValue: 5 },
+      { label: 'Text String', type: 'text', key: 'text', defaultValue: 'Aether UI / Creative Lab / High-Performance Primitives / ' },
+    ],
+    codeSnippet: `import { ScrollBasedVelocity } from './ui/scroll-based-velocity';\n\nexport default function App() {\n  return (\n    <ScrollBasedVelocity\n      text="Aether UI"\n      default_velocity={5}\n      className="font-display text-center text-4xl font-bold tracking-[-0.02em] text-black drop-shadow-sm md:text-7xl md:leading-[5rem]"\n    />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'letter-cascade',
+    title: 'Framer Motion Letter Cascade',
+    description: 'A hover/click-triggered typography cascade effect where letters fall and rotate in sequence using spring equations.',
+    category: 'Text Effects',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Text String', type: 'text', key: 'text', defaultValue: 'CASCADE' },
+      { label: 'Stagger Duration (sec)', type: 'number', key: 'staggerDuration', min: 0.01, max: 0.2, step: 0.01, defaultValue: 0.04 },
+      { label: 'Trigger On Click', type: 'boolean', key: 'triggerOnClick', defaultValue: false },
+    ],
+    codeSnippet: `import { LetterCascade } from './ui/letter-cascade';\n\nexport default function App() {\n  return (\n    <LetterCascade\n      text="CASCADE"\n      className="text-6xl font-black text-purple-600"\n      staggerDuration={0.04}\n    />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'text-repel',
+    title: 'Spring Text Repel',
+    description: 'Interactive typography letters that dynamically disperse or repel from the mouse cursor and bounce back.',
+    category: 'Text Effects',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Text String', type: 'text', key: 'text', defaultValue: 'MOVE YOUR MOUSE OVER ME' },
+      { label: 'Repulsion Radius', type: 'number', key: 'radius', min: 50, max: 250, step: 10, defaultValue: 120 },
+      { label: 'Force Strength', type: 'number', key: 'strength', min: 10, max: 100, step: 5, defaultValue: 45 },
+    ],
+    codeSnippet: `import { TextRepel } from './ui/text-repel';\n\nexport default function App() {\n  return (\n    <TextRepel\n      text="MOVE YOUR MOUSE OVER ME"\n      className="text-4xl font-extrabold text-neutral-800"\n      radius={120}\n      strength={45}\n    />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'kinetic-text-reveal',
+    title: 'Kinetic Text Reveal',
+    description: 'Dynamic text reveal masking animation supporting staggers by words, characters, or lines with speed control.',
+    category: 'Text Effects',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Text String', type: 'text', key: 'text', defaultValue: 'Aether UI delivers ultimate aesthetic designs.' },
+      { label: 'Split By', type: 'text', key: 'splitBy', defaultValue: 'words' },
+      { label: 'Direction', type: 'text', key: 'direction', defaultValue: 'up' },
+      { label: 'Stagger Speed (sec)', type: 'number', key: 'stagger', min: 0.01, max: 0.3, step: 0.01, defaultValue: 0.08 },
+    ],
+    codeSnippet: `import KineticTextReveal from './ui/kinetic-text-reveal';\n\nexport default function App() {\n  return (\n    <KineticTextReveal\n      text="Aether UI delivers ultimate aesthetic designs."\n      splitBy="words"\n      direction="up"\n      stagger={0.08}\n      className="text-4xl font-bold"\n    />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'cursor-driven-particle-typography',
+    title: 'Cursor Driven Particle Typography',
+    description: 'Disassembles standard typography into thousands of interactive coordinates returning to base position after pointer displacement.',
+    category: 'Canvas Effects',
+    difficulty: 'Elite',
+    controls: [
+      { label: 'Text String', type: 'text', key: 'text', defaultValue: 'Aether' },
+      { label: 'Particle Size', type: 'number', key: 'particleSize', min: 0.5, max: 4, step: 0.5, defaultValue: 1.5 },
+      { label: 'Dispersion Strength', type: 'number', key: 'dispersionStrength', min: 5, max: 40, step: 1, defaultValue: 15 },
+    ],
+    codeSnippet: `import CursorDrivenParticleTypography from './ui/cursor-driven-particle-typography';\n\nexport default function App() {\n  return (\n    <div className="w-full h-[400px] relative bg-black">\n      <CursorDrivenParticleTypography\n        text="Aether"\n        fontSize={120}\n        particleSize={1.5}\n        dispersionStrength={15}\n      />\n    </div>\n  );\n}`,
     isCanvasHeavy: true,
   }
 ];
@@ -331,7 +452,7 @@ export const UIComponentsPage = () => {
                               {comp.id === 'ascii-text' && (
                                 <div className="absolute inset-0 w-full h-full">
                                   <ASCIIText 
-                                    text={state.text || 'Aethr Ui'}
+                                    text={state.text || 'Aether UI'}
                                     enableWaves={state.enableWaves}
                                     asciiFontSize={7}
                                     textFontSize={160}
@@ -392,6 +513,102 @@ export const UIComponentsPage = () => {
                               {comp.id === 'spiral-background' && (
                                 <div className="absolute inset-0 w-full h-full">
                                   <SpiralAnimation />
+                                </div>
+                              )}
+
+                              {comp.id === 'strands' && (
+                                <div className="absolute inset-0 w-full h-full bg-black">
+                                  <Strands 
+                                    count={state.count}
+                                    speed={state.speed}
+                                    thickness={state.thickness}
+                                    glass={state.glass}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'border-glow' && (
+                                <div className="w-full h-full flex items-center justify-center p-6">
+                                  <BorderGlow 
+                                    edgeSensitivity={state.edgeSensitivity}
+                                    glowRadius={state.glowRadius}
+                                    glowIntensity={state.glowIntensity}
+                                    colors={['#c084fc', '#f472b6', '#38bdf8']}
+                                    backgroundColor="#120F17"
+                                    borderRadius={24}
+                                  >
+                                    <div className="p-8 text-white text-center font-mono select-none">
+                                      <h2 className="text-xl font-bold uppercase tracking-widest text-purple-400">Aether UI Card</h2>
+                                      <p className="text-xs text-neutral-400 mt-3 max-w-xs leading-relaxed">
+                                        Hover near the card perimeter to activate the directional glow cone.
+                                      </p>
+                                    </div>
+                                  </BorderGlow>
+                                </div>
+                              )}
+
+                              {comp.id === 'lightfall' && (
+                                <div className="absolute inset-0 w-full h-full bg-black">
+                                  <Lightfall 
+                                    streakCount={state.streakCount}
+                                    speed={state.speed}
+                                    streakWidth={state.streakWidth}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'scroll-based-velocity' && (
+                                <div className="w-full h-full flex flex-col justify-center items-center overflow-hidden bg-white/50 border border-neutral-100 rounded-3xl p-6">
+                                  <ScrollBasedVelocity 
+                                    text={state.text}
+                                    default_velocity={state.default_velocity}
+                                    className="font-black text-3xl sm:text-5xl text-neutral-900 tracking-tighter uppercase italic py-2"
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'letter-cascade' && (
+                                <div className="w-full h-full flex items-center justify-center bg-white/50 border border-neutral-100 rounded-3xl">
+                                  <LetterCascade 
+                                    text={state.text}
+                                    staggerDuration={state.staggerDuration}
+                                    triggerOnClick={state.triggerOnClick}
+                                    className="text-4xl sm:text-6xl font-black tracking-tighter uppercase italic text-purple-600"
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'text-repel' && (
+                                <div className="w-full h-full flex items-center justify-center px-4 bg-white/50 border border-neutral-100 rounded-3xl">
+                                  <TextRepel 
+                                    text={state.text}
+                                    radius={state.radius}
+                                    strength={state.strength}
+                                    className="text-3xl sm:text-5xl font-black text-neutral-800 tracking-tight text-center"
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'kinetic-text-reveal' && (
+                                <div className="w-full h-full flex items-center justify-center p-6 bg-white border border-neutral-100 rounded-3xl">
+                                  <KineticTextReveal 
+                                    text={state.text}
+                                    splitBy={state.splitBy}
+                                    direction={state.direction}
+                                    stagger={state.stagger}
+                                    className="text-2xl sm:text-4xl font-extrabold text-neutral-900 text-center tracking-tight text-balance leading-snug"
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'cursor-driven-particle-typography' && (
+                                <div className="absolute inset-0 w-full h-full bg-[#0a0a0a]">
+                                  <CursorDrivenParticleTypography 
+                                    text={state.text}
+                                    particleSize={state.particleSize}
+                                    dispersionStrength={state.dispersionStrength}
+                                    color="#a78bfa"
+                                  />
                                 </div>
                               )}
                             </div>
