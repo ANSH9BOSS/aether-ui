@@ -106,8 +106,8 @@ function App() {
               brandDescription="A premium aesthetic-focused React + Tailwind UI component library featuring WebGL shaders, rigid-body physics, and kinetic animation layers." 
               socialLinks={socialLinks} 
               navLinks={navLinks} 
-              creatorName="Aethr Design Core" 
-              creatorUrl="https://github.com" 
+              creatorName="ANSH9BOSS" 
+              creatorUrl="https://github.com/ANSH9BOSS" 
               brandIcon={<Code2 className="w-8 sm:w-10 md:w-14 h-8 sm:h-10 md:h-14 text-purple-600 drop-shadow-lg" />} 
             />
           </motion.div>
