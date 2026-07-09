@@ -587,9 +587,28 @@ export const UIComponentsPage = () => {
           </div>
         </div>
 
-        {/* Components Grid */}
-        <div className="grid grid-cols-1 gap-12">
-          {filteredComponents.map((comp) => {
+        {/* Grouped Component Categories */}
+        <div className="space-y-24">
+          {categories.filter(cat => selectedCategory === 'All' || cat === selectedCategory).map(cat => {
+            if (cat === 'All') return null;
+            const catComponents = filteredComponents.filter(c => c.category === cat);
+            if (catComponents.length === 0) return null;
+
+            return (
+              <div key={cat} className="space-y-10">
+                {/* Category Header */}
+                <div className="flex items-center gap-4 border-b border-neutral-200 pb-4 pt-6">
+                  <h2 className="text-xl md:text-2xl font-black text-neutral-900 tracking-tight uppercase italic flex items-center gap-2">
+                    <span className="text-purple-600">#</span> {cat}
+                    <span className="font-mono font-normal not-italic text-xs text-neutral-550 bg-neutral-100 border border-neutral-200/50 px-2.5 py-0.5 rounded-full ml-2">
+                      {catComponents.length} {catComponents.length === 1 ? 'component' : 'components'}
+                    </span>
+                  </h2>
+                  <div className="flex-1 h-[1px] bg-neutral-200/60" />
+                </div>
+
+                <div className="grid grid-cols-1 gap-12">
+                  {catComponents.map((comp) => {
             const tab = activeTab[comp.id] || 'preview';
             const state = componentState[comp.id];
             const isSandboxMounted = mountedSandbox[comp.id] || !comp.isCanvasHeavy;
@@ -1172,6 +1191,10 @@ export const UIComponentsPage = () => {
                   </div>
                 </div>
               </motion.div>
+            );
+          })}
+                </div>
+              </div>
             );
           })}
         </div>
