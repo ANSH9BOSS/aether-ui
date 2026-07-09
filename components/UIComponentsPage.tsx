@@ -34,6 +34,14 @@ import { TextRepel } from './ui/text-repel';
 import KineticTextReveal from './ui/kinetic-text-reveal';
 import CursorDrivenParticleTypography from './ui/cursor-driven-particle-typography';
 import StickyScrollCards from './ui/sticky-scroll-cards';
+import MagneticDock, { DockIconHome, DockIconSearch, DockIconMail, DockIconSettings, DockIconTrash } from './ui/magnetic-dock';
+import MacKeyboard from './ui/mac-keyboard';
+import CircuitBoard, { CircuitPattern } from './ui/circuit-board';
+import FlightStatusCardAdaptive from './ui/flight-status-card';
+import CollectionSurfer from './ui/collection-surfer';
+import GithubCalendar from './ui/github-calendar';
+import MusicPlayer from './ui/music-player';
+import ScrollSplitCard from './ui/scroll-split-card';
 
 interface UIComponentDefinition {
   id: string;
@@ -257,6 +265,106 @@ const UI_COMPONENTS_DATA: UIComponentDefinition[] = [
       { label: 'Hint Text', type: 'text', key: 'hint', defaultValue: 'scroll to explore' }
     ],
     codeSnippet: `import StickyScrollCards from './ui/sticky-scroll-cards';\n\nexport default function App() {\n  return (\n    <StickyScrollCards\n      hint="scroll to explore"\n    />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'magnetic-dock',
+    title: 'Magnetic Dock',
+    description: 'An interactive macOS style magnetic dock utilizing spring systems and mouse proximity scaling calculations.',
+    category: 'Interactives',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Icon Size (px)', type: 'number', key: 'iconSize', min: 32, max: 80, step: 4, defaultValue: 52 },
+      { label: 'Max Scale', type: 'number', key: 'maxScale', min: 1.1, max: 2, step: 0.1, defaultValue: 1.4 },
+      { label: 'Magnetic Distance (px)', type: 'number', key: 'magneticDistance', min: 50, max: 300, step: 10, defaultValue: 140 }
+    ],
+    codeSnippet: `import MagneticDock, { DockIconHome, DockIconSearch } from './ui/magnetic-dock';\n\nexport default function App() {\n  return (\n    <MagneticDock \n      items={[\n        { id: '1', label: 'Home', icon: <DockIconHome /> },\n        { id: '2', label: 'Search', icon: <DockIconSearch /> }\n      ]}\n    />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'mac-keyboard',
+    title: 'Mac Keyboard Simulator',
+    description: 'An interactive 3D style macOS key-press simulator reacting to physical typing triggers with custom clean sound feedback.',
+    category: 'Interactives',
+    difficulty: 'Advanced',
+    controls: [],
+    codeSnippet: `import MacKeyboard from './ui/mac-keyboard';\n\nexport default function App() {\n  return (\n    <MacKeyboard />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'circuit-board',
+    title: 'Dynamic Circuit Board',
+    description: 'Schematic printed circuit board pathways showing dynamic currents and signal pulse animations flowing between nodes.',
+    category: 'Canvas Effects',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Pattern Style', type: 'text', key: 'pattern', defaultValue: 'data-flow' },
+      { label: 'Pulse Speed (sec)', type: 'number', key: 'pulseSpeed', min: 0.5, max: 5, step: 0.5, defaultValue: 2 }
+    ],
+    codeSnippet: `import { CircuitPattern } from './ui/circuit-board';\n\nexport default function App() {\n  return (\n    <CircuitPattern pattern="data-flow" />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'flight-status-card',
+    title: 'Retro Flight Status Board',
+    description: 'A responsive travel ticket and flight progress dashboard rendering custom retro dot matrix displays and simulated halftone gradient aesthetics.',
+    category: 'Interactives',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Progress (%)', type: 'number', key: 'progress', min: 0, max: 100, step: 5, defaultValue: 45 },
+      { label: 'Departure', type: 'text', key: 'departureCode', defaultValue: 'YYZ' },
+      { label: 'Arrival', type: 'text', key: 'arrivalCode', defaultValue: 'HND' }
+    ],
+    codeSnippet: `import FlightStatusCardAdaptive from './ui/flight-status-card';\n\nexport default function App() {\n  return (\n    <FlightStatusCardAdaptive \n      departureCode="YYZ"\n      arrivalCode="HND"\n      progress={45}\n    />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'collection-surfer',
+    title: '3D Collection Surfer Track',
+    description: 'An elite infinite horizontal items presentation layer reacting dynamically to viewport scroll position and mouse proximity sweeps.',
+    category: 'Interactives',
+    difficulty: 'Elite',
+    controls: [
+      { label: 'Interaction Variant', type: 'text', key: 'variant', defaultValue: 'magnetic' }
+    ],
+    codeSnippet: `import CollectionSurfer from './ui/collection-surfer';\n\nexport default function App() {\n  return (\n    <CollectionSurfer variant="magnetic" />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'github-calendar',
+    title: 'GitHub Contribution Grid',
+    description: 'Dynamic live contribution tracking calendar reading details via public API, supporting square/circle shapes and custom glow intensities.',
+    category: 'Interactives',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'GitHub Username', type: 'text', key: 'username', defaultValue: 'ANSH9BOSS' },
+      { label: 'Grid Shape', type: 'text', key: 'shape', defaultValue: 'rounded' },
+      { label: 'Color Schema', type: 'text', key: 'colorSchema', defaultValue: 'green' }
+    ],
+    codeSnippet: `import GithubCalendar from './ui/github-calendar';\n\nexport default function App() {\n  return (\n    <GithubCalendar username="ANSH9BOSS" />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'music-player',
+    title: 'Vinyl Turntable Music Player',
+    description: 'Realistic vinyl record turntable spinning dynamically when toggled, featuring sliding tonearms, grooved disc overlays, and direct audio hooks.',
+    category: 'Interactives',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Audio / YT Link', type: 'text', key: 'src', defaultValue: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
+      { label: 'Cover Art Image', type: 'text', key: 'coverArt', defaultValue: 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300&q=80' }
+    ],
+    codeSnippet: `import MusicPlayer from './ui/music-player';\n\nexport default function App() {\n  return (\n    <MusicPlayer \n      src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"\n      coverArt="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300&q=80"\n    />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'scroll-split-card',
+    title: 'Scroll Split Card Panel',
+    description: 'A scroll-driven interactive card component separating into three individual panels and flipping 180 degrees to reveal text values.',
+    category: 'Interactives',
+    difficulty: 'Advanced',
+    controls: [],
+    codeSnippet: `import ScrollSplitCard from './ui/scroll-split-card';\n\nexport default function App() {\n  return (\n    <ScrollSplitCard\n      imageSrc="https://images.unsplash.com/photo-1773058373644-74e4120bfc77?q=80&w=1000"\n      cards={[\n        { title: "Left Tab", description: "First panel content.", bgColor: "#e2e2e2", textColor: "#111" },\n        { title: "Center Tab", description: "Second panel content.", bgColor: "#1a5bcf", textColor: "#fff" },\n        { title: "Right Tab", description: "Third panel content.", bgColor: "#1c1c1c", textColor: "#fff" }\n      ]}\n    />\n  );\n}`,
     isCanvasHeavy: false,
   }
 ];
@@ -629,6 +737,90 @@ export const UIComponentsPage = () => {
                                 <div className="absolute inset-0 w-full h-full overflow-y-auto">
                                   <StickyScrollCards 
                                     hint={state.hint}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'magnetic-dock' && (
+                                <div className="w-full h-full flex items-center justify-center bg-neutral-900 border border-neutral-800 rounded-3xl p-6">
+                                  <MagneticDock 
+                                    iconSize={state.iconSize}
+                                    maxScale={state.maxScale}
+                                    magneticDistance={state.magneticDistance}
+                                    items={[
+                                      { id: 'home', label: 'Home', icon: <DockIconHome className="w-full h-full" /> },
+                                      { id: 'search', label: 'Search', icon: <DockIconSearch className="w-full h-full" /> },
+                                      { id: 'mail', label: 'Mail', icon: <DockIconMail className="w-full h-full" />, badge: 3 },
+                                      { id: 'settings', label: 'Settings', icon: <DockIconSettings className="w-full h-full" /> },
+                                      { id: 'trash', label: 'Trash', icon: <DockIconTrash className="w-full h-full" /> }
+                                    ]}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'mac-keyboard' && (
+                                <div className="w-full h-full overflow-auto flex items-center justify-center p-6 bg-neutral-950 border border-neutral-900 rounded-3xl">
+                                  <MacKeyboard />
+                                </div>
+                              )}
+
+                              {comp.id === 'circuit-board' && (
+                                <div className="w-full h-full flex items-center justify-center p-6 bg-neutral-950 border border-neutral-900 rounded-3xl overflow-hidden">
+                                  <CircuitPattern 
+                                    pattern={state.pattern || 'data-flow'}
+                                    pulseSpeed={state.pulseSpeed}
+                                    width={480}
+                                    height={320}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'flight-status-card' && (
+                                <div className="w-full h-full flex items-center justify-center p-6 bg-neutral-950 border border-neutral-900 rounded-3xl">
+                                  <FlightStatusCardAdaptive 
+                                    departureCode={state.departureCode}
+                                    arrivalCode={state.arrivalCode}
+                                    progress={state.progress}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'collection-surfer' && (
+                                <div className="absolute inset-0 w-full h-full overflow-y-auto">
+                                  <CollectionSurfer 
+                                    variant={state.variant || 'magnetic'}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'github-calendar' && (
+                                <div className="w-full h-full overflow-x-auto flex items-center justify-center p-6 bg-neutral-50 dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-900 rounded-3xl">
+                                  <GithubCalendar 
+                                    username={state.username || 'ANSH9BOSS'}
+                                    shape={state.shape || 'rounded'}
+                                    colorSchema={state.colorSchema || 'green'}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'music-player' && (
+                                <div className="w-full h-full flex items-center justify-center p-6 bg-neutral-900 border border-neutral-800 rounded-3xl">
+                                  <MusicPlayer 
+                                    src={state.src || 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'}
+                                    coverArt={state.coverArt || 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300&q=80'}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'scroll-split-card' && (
+                                <div className="absolute inset-0 w-full h-full overflow-y-auto">
+                                  <ScrollSplitCard 
+                                    imageSrc="https://images.unsplash.com/photo-1773058373644-74e4120bfc77?q=80&w=1000"
+                                    cards={[
+                                      { title: "Going Zero to One", description: "If you're navigating a new business... breaking into a new market.", bgColor: "#e2e2e2", textColor: "#111" },
+                                      { title: "Scaling from One to N", description: "If you've achieved Product/Market Fit...", bgColor: "#1a5bcf", textColor: "#fff" },
+                                      { title: "Need Quick Solutions", description: "If you know exactly what you want and need...", bgColor: "#1c1c1c", textColor: "#fff" }
+                                    ]}
                                   />
                                 </div>
                               )}
