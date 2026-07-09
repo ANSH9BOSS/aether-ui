@@ -43,6 +43,13 @@ import GithubCalendar from './ui/github-calendar';
 import MusicPlayer from './ui/music-player';
 import ScrollSplitCard from './ui/scroll-split-card';
 import Signature from './ui/signature';
+import HeroGeometric from './ui/hero-geometric';
+import DitherPrismHero from './ui/dither-prism-hero';
+import WebGLLiquid from './ui/webgl-liquid';
+import SilkAurora from './ui/silk-aurora';
+import ClosingPlasma from './ui/closing-plasma';
+import AnimatedGradient from './ui/animated-gradient';
+import LiquidChrome from './ui/liquid-chrome';
 
 interface UIComponentDefinition {
   id: string;
@@ -381,6 +388,104 @@ const UI_COMPONENTS_DATA: UIComponentDefinition[] = [
     ],
     codeSnippet: `import Signature from './ui/signature';\n\nexport default function App() {\n  return (\n    <Signature \n      text="ANSH9BOSS"\n      fontSize={40}\n      duration={1.5}\n    />\n  );\n}`,
     isCanvasHeavy: false,
+  },
+  {
+    id: 'hero-geometric',
+    title: 'Hero Geometric Shader',
+    description: 'An elegant header presentation background displaying pixel dither grids and diagonal colors in real-time.',
+    category: 'Canvas Effects',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Color 1', type: 'text', key: 'color1', defaultValue: '#3B82F6' },
+      { label: 'Color 2', type: 'text', key: 'color2', defaultValue: '#F0F9FF' },
+      { label: 'Flow Speed', type: 'number', key: 'speed', min: 0.2, max: 4, step: 0.2, defaultValue: 1.0 }
+    ],
+    codeSnippet: `import HeroGeometric from './ui/hero-geometric';\n\nexport default function App() {\n  return (\n    <HeroGeometric\n      title1="Aether UI"\n      title2="Design Lab"\n      description="Premium creative layout modules."\n      color1="#3B82F6"\n      color2="#F0F9FF"\n      speed={1.0}\n    />\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'dither-prism-hero',
+    title: 'Dither Prism Hero Shader',
+    description: 'Immersive dark dithered prism landscape shader featuring floating particles and coordinate distortion.',
+    category: 'Canvas Effects',
+    difficulty: 'Elite',
+    controls: [
+      { label: 'Dither Strength', type: 'number', key: 'ditherIntensity', min: 0.05, max: 0.8, step: 0.05, defaultValue: 0.15 },
+      { label: 'Prism Intensity', type: 'number', key: 'prismIntensity', min: 0.1, max: 1.0, step: 0.1, defaultValue: 0.5 },
+      { label: 'Flow Speed', type: 'number', key: 'speed', min: 0.2, max: 3, step: 0.1, defaultValue: 1.0 }
+    ],
+    codeSnippet: `import DitherPrismHero from './ui/dither-prism-hero';\n\nexport default function App() {\n  return (\n    <DitherPrismHero\n      title1="PRISMATIC"\n      title2="CHROMATIC"\n      color1="#0f0f23"\n      color2="#6366f1"\n      color3="#ec4899"\n      speed={1.0}\n      ditherIntensity={0.15}\n      prismIntensity={0.5}\n    />\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'webgl-liquid',
+    title: 'WebGL Liquid Shader',
+    description: 'A cinematic fluid background generator with custom flow strength inputs, grain shaders, and reveal logic.',
+    category: 'Canvas Effects',
+    difficulty: 'Elite',
+    controls: [
+      { label: 'Deep Tint', type: 'text', key: 'colorDeep', defaultValue: '#04050b' },
+      { label: 'Mid Tint', type: 'text', key: 'colorMid', defaultValue: '#134d93' },
+      { label: 'Highlight Tint', type: 'text', key: 'colorHighlight', defaultValue: '#8cecff' },
+      { label: 'Flow Strength', type: 'number', key: 'flowStrength', min: 0.2, max: 3, step: 0.1, defaultValue: 1.0 },
+      { label: 'Flow Speed', type: 'number', key: 'speed', min: 0.2, max: 3, step: 0.1, defaultValue: 1.0 }
+    ],
+    codeSnippet: `import WebGLLiquid from './ui/webgl-liquid';\n\nexport default function App() {\n  return (\n    <WebGLLiquid\n      colorDeep="#04050b"\n      colorMid="#134d93"\n      colorHighlight="#8cecff"\n      speed={1.0}\n      flowStrength={1.0}\n    />\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'silk-aurora',
+    title: 'Silk Aurora Shader',
+    description: 'An organic wavy silk ribbon background reacting to mouse displacement vectors.',
+    category: 'Canvas Effects',
+    difficulty: 'Elite',
+    controls: [
+      { label: 'Ribbon Base Color', type: 'text', key: 'baseColor', defaultValue: '#050507' },
+      { label: 'Mid Color', type: 'text', key: 'midColor', defaultValue: '#14151d' },
+      { label: 'Accent Color', type: 'text', key: 'accentColor', defaultValue: '#6ed6c9' },
+      { label: 'Flow Speed', type: 'number', key: 'speed', min: 0.2, max: 3, step: 0.1, defaultValue: 1.0 }
+    ],
+    codeSnippet: `import SilkAurora from './ui/silk-aurora';\n\nexport default function App() {\n  return (\n    <SilkAurora\n      baseColor="#050507"\n      midColor="#14151d"\n      accentColor="#6ed6c9"\n      speed={1.0}\n    />\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'closing-plasma',
+    title: 'Closing Plasma Shader',
+    description: 'An interactive plasma shader morphing dynamically between dark and light themes.',
+    category: 'Canvas Effects',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Plasma Turbulence', type: 'number', key: 'turbulence', min: 0.2, max: 3, step: 0.1, defaultValue: 1.0 },
+      { label: 'Flow Speed', type: 'number', key: 'speed', min: 0.2, max: 3, step: 0.1, defaultValue: 1.0 }
+    ],
+    codeSnippet: `import ClosingPlasma from './ui/closing-plasma';\n\nexport default function App() {\n  return (\n    <ClosingPlasma speed={1.0} turbulence={1.0} />\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'animated-gradient',
+    title: 'Animated Gradient WebGL2',
+    description: 'WebGL2-based grid texture displaying rotating checks and stripes with adjustable softness.',
+    category: 'Canvas Effects',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Preset Style', type: 'text', key: 'preset', defaultValue: 'Aurora' },
+      { label: 'Flow Speed', type: 'number', key: 'speed', min: 5, max: 50, step: 5, defaultValue: 15 }
+    ],
+    codeSnippet: `import AnimatedGradient from './ui/animated-gradient';\n\nexport default function App() {\n  return (\n    <AnimatedGradient config={{ preset: "Aurora" }} />\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'liquid-chrome',
+    title: 'Liquid Chrome Metal',
+    description: 'Realistic metallic mercury-like liquid chrome shader with interactive domain warping ripples.',
+    category: 'Canvas Effects',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Wave Amplitude', type: 'number', key: 'amplitude', min: 0.1, max: 2, step: 0.1, defaultValue: 0.6 },
+      { label: 'Flow Speed', type: 'number', key: 'speed', min: 0.2, max: 3, step: 0.1, defaultValue: 1.0 }
+    ],
+    codeSnippet: `import LiquidChrome from './ui/liquid-chrome';\n\nexport default function App() {\n  return (\n    <LiquidChrome speed={1.0} amplitude={0.6} />\n  );\n}`,
+    isCanvasHeavy: true,
   }
 ];
 
@@ -847,6 +952,86 @@ export const UIComponentsPage = () => {
                                     fontSize={state.fontSize || 40}
                                     duration={state.duration || 1.5}
                                     color="#c084fc"
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'hero-geometric' && (
+                                <div className="absolute inset-0 w-full h-full">
+                                  <HeroGeometric 
+                                    title1="Aether UI"
+                                    title2="Creative Lab"
+                                    description="A premium high-fidelity React + Vite component library."
+                                    color1={state.color1}
+                                    color2={state.color2}
+                                    speed={state.speed}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'dither-prism-hero' && (
+                                <div className="absolute inset-0 w-full h-full">
+                                  <DitherPrismHero 
+                                    title1="CHROMATIC"
+                                    title2="DITHER LANDSCAPE"
+                                    speed={state.speed}
+                                    ditherIntensity={state.ditherIntensity}
+                                    prismIntensity={state.prismIntensity}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'webgl-liquid' && (
+                                <div className="absolute inset-0 w-full h-full">
+                                  <WebGLLiquid 
+                                    title="Fluid Liquid Shader"
+                                    description="Cinematic real-time domain-warped liquid field layout."
+                                    colorDeep={state.colorDeep}
+                                    colorMid={state.colorMid}
+                                    colorHighlight={state.colorHighlight}
+                                    flowStrength={state.flowStrength}
+                                    speed={state.speed}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'silk-aurora' && (
+                                <div className="absolute inset-0 w-full h-full">
+                                  <SilkAurora 
+                                    title="Pearl Silk Ribbon"
+                                    baseColor={state.baseColor}
+                                    midColor={state.midColor}
+                                    accentColor={state.accentColor}
+                                    speed={state.speed}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'closing-plasma' && (
+                                <div className="absolute inset-0 w-full h-full">
+                                  <ClosingPlasma 
+                                    speed={state.speed}
+                                    turbulence={state.turbulence}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'animated-gradient' && (
+                                <div className="absolute inset-0 w-full h-full">
+                                  <AnimatedGradient 
+                                    config={{
+                                      preset: state.preset as any || 'Aurora',
+                                      speed: state.speed
+                                    }}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'liquid-chrome' && (
+                                <div className="absolute inset-0 w-full h-full bg-black">
+                                  <LiquidChrome 
+                                    speed={state.speed}
+                                    amplitude={state.amplitude}
                                   />
                                 </div>
                               )}
