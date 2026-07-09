@@ -1,0 +1,598 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  Terminal, 
+  Layers, 
+  Sparkles, 
+  Code2, 
+  Play, 
+  Pause, 
+  Search, 
+  Cpu, 
+  RefreshCw, 
+  Eye, 
+  Copy, 
+  Check, 
+  Sliders, 
+  Maximize2 
+} from 'lucide-react';
+
+// Import UI Components safely
+import Loader from './ui/3d-box-loader-animation';
+import { GooeyText } from './ui/gooey-text-morphing';
+import VaporizeTextCycle from './ui/vapour-text-effect';
+import { ASCIIText } from './ui/ascii-text';
+import CardSwap, { Card } from './ui/card-swap';
+import { Lanyard } from './ui/lanyard';
+import { SpiralAnimation } from './ui/spiral-animation';
+
+interface UIComponentDefinition {
+  id: string;
+  title: string;
+  description: string;
+  category: 'Loaders' | 'Text Effects' | 'Interactives' | 'Canvas Effects';
+  difficulty: 'Basic' | 'Advanced' | 'Elite';
+  controls: {
+    label: string;
+    type: 'text' | 'boolean' | 'number';
+    key: string;
+    min?: number;
+    max?: number;
+    step?: number;
+    defaultValue: any;
+  }[];
+  codeSnippet: string;
+  isCanvasHeavy?: boolean;
+}
+
+const UI_COMPONENTS_DATA: UIComponentDefinition[] = [
+  {
+    id: '3d-box-loader',
+    title: '3D Isometric Box Loader',
+    description: 'An advanced pure CSS/DOM 3D box loading animation with custom shadow, perspective rotation, dynamic ground lighting shine, and cascading scale effects.',
+    category: 'Loaders',
+    difficulty: 'Advanced',
+    controls: [],
+    codeSnippet: `import Loader from './ui/3d-box-loader-animation';\n\nexport default function App() {\n  return (\n    <div className="flex items-center justify-center min-h-[300px]">\n      <Loader />\n    </div>\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'gooey-text',
+    title: 'Gooey Text Morphing',
+    description: 'Smooth text transitions applying a sharp SVG filter matrix combination (contrast and blur threshold) to morph fluidly from word to word.',
+    category: 'Text Effects',
+    difficulty: 'Basic',
+    controls: [
+      { label: 'Words (comma-separated)', type: 'text', key: 'words', defaultValue: 'CREATIVE, INNOVATIVE, AUTHENTIC, ANSH9BOSS' },
+      { label: 'Morph Time (sec)', type: 'number', key: 'morphTime', min: 0.2, max: 3, step: 0.1, defaultValue: 1.0 },
+    ],
+    codeSnippet: `import { GooeyText } from './ui/gooey-text-morphing';\n\nexport default function App() {\n  return (\n    <GooeyText \n      texts={["CREATIVE", "INNOVATIVE", "AUTHENTIC"]}\n      morphTime={1.0}\n      cooldownTime={0.25}\n      className="h-24 w-full"\n    />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'vaporize-text',
+    title: 'Vaporize Text Effect',
+    description: 'A cutting-edge interactive text effect that disassembles lettering pixel-by-pixel into swirling floating vapor particles based on canvas coordinates.',
+    category: 'Text Effects',
+    difficulty: 'Elite',
+    controls: [
+      { label: 'Text (comma-separated)', type: 'text', key: 'words', defaultValue: 'ENGINEERING, PERSISTENCE, SCALE' },
+      { label: 'Vaporize Duration (sec)', type: 'number', key: 'duration', min: 1, max: 5, step: 0.5, defaultValue: 2.0 },
+    ],
+    codeSnippet: `import VaporizeTextCycle from './ui/vapour-text-effect';\n\nexport default function App() {\n  return (\n    <VaporizeTextCycle \n      texts={["ENGINEERING", "SCALE"]}\n      color="rgb(147, 51, 234)"\n      animation={{\n        vaporizeDuration: 2.0,\n        fadeInDuration: 1.0,\n        waitDuration: 0.5\n      }}\n    />\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'ascii-text',
+    title: 'WebGL ASCII Glitch Text',
+    description: 'Dynamic interactive 3D WebGL plane text rendered with mouse-reactive wave ripples and converted in real-time into animated ASCII character matrices.',
+    category: 'Text Effects',
+    difficulty: 'Elite',
+    controls: [
+      { label: 'Text string', type: 'text', key: 'text', defaultValue: 'AETHER' },
+      { label: 'Wave distortion', type: 'boolean', key: 'enableWaves', defaultValue: true },
+    ],
+    codeSnippet: `import { ASCIIText } from './ui/ascii-text';\n\nexport default function App() {\n  return (\n    <div className="relative w-full h-80 bg-black overflow-hidden">\n      <ASCIIText \n        text="PORTFOLIO"\n        enableWaves={true}\n        asciiFontSize={8}\n      />\n    </div>\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'card-swap',
+    title: '3D Card-Swap Stack',
+    description: 'An interactive overlapping bento card stack utilizing GSAP for spatial translations, elastic drops, skews, and depth layering controls.',
+    category: 'Interactives',
+    difficulty: 'Advanced',
+    controls: [],
+    codeSnippet: `import CardSwap, { Card } from './ui/card-swap';\n\nexport default function App() {\n  return (\n    <CardSwap width={280} height={360} cardDistance={25}>\n      <Card className="bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white">\n        Card Alpha\n      </Card>\n      <Card className="bg-purple-900 border border-purple-800 flex items-center justify-center text-white">\n        Card Beta\n      </Card>\n      <Card className="bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white">\n        Card Gamma\n      </Card>\n    </CardSwap>\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'physics-lanyard',
+    title: '3D Badge & Physics Lanyard',
+    description: 'Dynamic real-time rigid-body physics simulation using Rapier.js and React Three Fiber. Features joint ropes, gravity, inertia, and direct mouse dragging mechanics.',
+    category: 'Interactives',
+    difficulty: 'Elite',
+    controls: [],
+    codeSnippet: `import { Lanyard } from './ui/lanyard';\n\nexport default function App() {\n  return (\n    <div className="w-full h-[500px] relative bg-[#0a0a0a]">\n      <Lanyard \n        position={[0, 0, 20]}\n        gravity={[0, -40, 0]}\n        lanyardWidth={1.2}\n      />\n    </div>\n  );\n}`,
+    isCanvasHeavy: true,
+  },
+  {
+    id: 'spiral-background',
+    title: 'Fibonacci Spiral Canvas',
+    description: 'An immersive mathematical simulation calculating custom spiral trajectory paths, canvas projection coordinates, and trail fading math.',
+    category: 'Canvas Effects',
+    difficulty: 'Advanced',
+    controls: [],
+    codeSnippet: `import { SpiralAnimation } from './ui/spiral-animation';\n\nexport default function App() {\n  return (\n    <div className="absolute inset-0 z-0 bg-black">\n      <SpiralAnimation />\n    </div>\n  );\n}`,
+    isCanvasHeavy: true,
+  }
+];
+
+export const UIComponentsPage = () => {
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<Record<string, 'preview' | 'code'>>({});
+  const [mountedSandbox, setMountedSandbox] = useState<Record<string, boolean>>({});
+  const [componentState, setComponentState] = useState<Record<string, Record<string, any>>>(() => {
+    const initialState: Record<string, Record<string, any>> = {};
+    UI_COMPONENTS_DATA.forEach(comp => {
+      initialState[comp.id] = {};
+      comp.controls.forEach(ctrl => {
+        initialState[comp.id][ctrl.key] = ctrl.defaultValue;
+      });
+    });
+    return initialState;
+  });
+
+  const categories = ['All', 'Loaders', 'Text Effects', 'Interactives', 'Canvas Effects'];
+
+  const filteredComponents = UI_COMPONENTS_DATA.filter(comp => {
+    const matchesCategory = selectedCategory === 'All' || comp.category === selectedCategory;
+    const matchesSearch = comp.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                          comp.description.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  const handleCopyCode = (id: string, code: string) => {
+    navigator.clipboard.writeText(code);
+    setCopiedId(id);
+    setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const handleControlChange = (componentId: string, controlKey: string, value: any) => {
+    setComponentState(prev => ({
+      ...prev,
+      [componentId]: {
+        ...prev[componentId],
+        [controlKey]: value
+      }
+    }));
+  };
+
+  return (
+    <div className="relative min-h-screen pt-40 pb-20 px-4 bg-neutral-50 overflow-hidden">
+      {/* Background Subtle Lines */}
+      <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
+        <SpiralAnimation />
+      </div>
+
+      <div className="container mx-auto max-w-7xl relative z-10">
+        <header className="mb-20 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <span className="text-xs font-mono font-bold uppercase tracking-[0.4em] text-purple-600 bg-purple-100 border border-purple-200/50 px-4 py-1.5 rounded-full inline-block mb-4">
+              Creative Lab
+            </span>
+            <h1 className="text-6xl md:text-9xl font-black text-neutral-900 tracking-tighter mb-6 uppercase italic text-balance">
+              UI <span className="text-purple-600/20">COMPONENTS</span>
+            </h1>
+            <p className="text-neutral-500 text-xs md:text-sm font-bold uppercase tracking-[0.4em] max-w-4xl mx-auto leading-relaxed">
+              Highly interactive modular animations, mathematical physics engines, and custom visual layers.
+            </p>
+          </motion.div>
+        </header>
+
+        {/* Filter Bar */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-12 bg-white/70 backdrop-blur border border-neutral-200/80 p-6 rounded-3xl shadow-xl shadow-neutral-900/5">
+          <div className="flex flex-wrap gap-2">
+            {categories.map(cat => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+                  selectedCategory === cat
+                    ? 'bg-purple-600 text-white shadow-lg shadow-purple-600/30 scale-105'
+                    : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="relative w-full md:w-80">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+            <input
+              type="text"
+              placeholder="SEARCH COMPONENTS..."
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              className="w-full bg-neutral-100 border border-neutral-200 text-neutral-800 pl-11 pr-4 py-3 rounded-full text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all placeholder:text-neutral-400"
+            />
+          </div>
+        </div>
+
+        {/* Components Grid */}
+        <div className="grid grid-cols-1 gap-12">
+          {filteredComponents.map((comp) => {
+            const tab = activeTab[comp.id] || 'preview';
+            const state = componentState[comp.id];
+            const isSandboxMounted = mountedSandbox[comp.id] || !comp.isCanvasHeavy;
+
+            return (
+              <motion.div
+                key={comp.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                id={comp.id}
+                className="bg-white border border-neutral-200/80 rounded-[2.5rem] shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 relative group"
+              >
+                {/* Visual Showcase (Preview/Code Area) - 8 cols */}
+                <div className="lg:col-span-8 flex flex-col h-[480px] lg:h-[550px] border-b lg:border-b-0 lg:border-r border-neutral-100 bg-[#0a0a0a] relative overflow-hidden">
+                  
+                  {/* Top Bar Controls */}
+                  <div className="absolute top-4 left-4 right-4 z-40 flex justify-between items-center bg-black/40 backdrop-blur-md border border-white/10 px-4 py-2 rounded-2xl">
+                    <div className="flex items-center gap-2">
+                      <span className={`w-2.5 h-2.5 rounded-full ${comp.isCanvasHeavy ? 'bg-amber-500' : 'bg-emerald-500'}`} />
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 font-bold">
+                        {comp.category} • {comp.difficulty}
+                      </span>
+                    </div>
+
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => setActiveTab(prev => ({ ...prev, [comp.id]: 'preview' }))}
+                        className={`px-3 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-wider font-bold transition-all ${
+                          tab === 'preview' ? 'bg-white text-black' : 'text-neutral-400 hover:text-white'
+                        }`}
+                      >
+                        Preview
+                      </button>
+                      <button
+                        onClick={() => setActiveTab(prev => ({ ...prev, [comp.id]: 'code' }))}
+                        className={`px-3 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-wider font-bold transition-all ${
+                          tab === 'code' ? 'bg-white text-black' : 'text-neutral-400 hover:text-white'
+                        }`}
+                      >
+                        Code
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Render Tab Content */}
+                  <div className="flex-1 w-full h-full relative">
+                    <AnimatePresence mode="wait">
+                      {tab === 'preview' ? (
+                        <motion.div
+                          key="preview-tab"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          className="w-full h-full flex items-center justify-center relative overflow-hidden"
+                        >
+                          {isSandboxMounted ? (
+                            <div className="w-full h-full flex items-center justify-center relative">
+                              {/* DYNAMIC COMPONENT RESOLUTION */}
+                              {comp.id === '3d-box-loader' && (
+                                <div className="scale-75 md:scale-90 transform-gpu flex items-center justify-center">
+                                  <Loader />
+                                </div>
+                              )}
+
+                              {comp.id === 'gooey-text' && (
+                                <div className="w-full h-48 flex items-center justify-center text-white">
+                                  <GooeyText 
+                                    texts={(state.words || '').split(',').map((w: string) => w.trim())}
+                                    morphTime={state.morphTime || 1.0}
+                                    cooldownTime={0.25}
+                                    className="h-24 w-full"
+                                    textClassName="text-white font-black tracking-tight uppercase"
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'vaporize-text' && (
+                                <div className="w-full h-48 flex items-center justify-center text-white">
+                                  <VaporizeTextCycle 
+                                    texts={(state.words || '').split(',').map((w: string) => w.trim())}
+                                    font={{
+                                      fontFamily: 'Inter, sans-serif',
+                                      fontSize: '48px',
+                                      fontWeight: 900
+                                    }}
+                                    color="rgb(168, 85, 247)"
+                                    spread={5}
+                                    density={5}
+                                    animation={{
+                                      vaporizeDuration: state.duration || 2.0,
+                                      fadeInDuration: 1.0,
+                                      waitDuration: 0.5
+                                    }}
+                                    alignment="center"
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'ascii-text' && (
+                                <div className="absolute inset-0 w-full h-full">
+                                  <ASCIIText 
+                                    text={state.text || 'AETHER'}
+                                    enableWaves={state.enableWaves}
+                                    asciiFontSize={7}
+                                    textFontSize={160}
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'card-swap' && (
+                                <div className="w-full h-full flex items-center justify-center">
+                                  <div className="relative w-72 h-80 flex items-center justify-center">
+                                    <CardSwap width={240} height={320} cardDistance={22} verticalDistance={28}>
+                                      <Card className="bg-neutral-900 border border-neutral-800 rounded-3xl p-6 text-white flex flex-col justify-between shadow-2xl">
+                                        <div className="flex justify-between items-start">
+                                          <Cpu className="w-8 h-8 text-purple-400" />
+                                          <span className="text-[10px] font-mono text-neutral-400 border border-white/10 px-2 py-0.5 rounded">RXP-01</span>
+                                        </div>
+                                        <div>
+                                          <h4 className="text-lg font-bold uppercase tracking-tight mb-2">NEURAL ENGINE</h4>
+                                          <p className="text-xs text-neutral-400 font-mono">GSAP dynamic spatial translates</p>
+                                        </div>
+                                      </Card>
+                                      <Card className="bg-purple-950 border border-purple-800 rounded-3xl p-6 text-white flex flex-col justify-between shadow-2xl">
+                                        <div className="flex justify-between items-start">
+                                          <Sparkles className="w-8 h-8 text-purple-400" />
+                                          <span className="text-[10px] font-mono text-neutral-400 border border-white/10 px-2 py-0.5 rounded">RXP-02</span>
+                                        </div>
+                                        <div>
+                                          <h4 className="text-lg font-bold uppercase tracking-tight mb-2">SYNAPSE FLOW</h4>
+                                          <p className="text-xs text-neutral-400 font-mono">Bending transforms and skews</p>
+                                        </div>
+                                      </Card>
+                                      <Card className="bg-neutral-950 border border-neutral-800 rounded-3xl p-6 text-white flex flex-col justify-between shadow-2xl">
+                                        <div className="flex justify-between items-start">
+                                          <Layers className="w-8 h-8 text-purple-400" />
+                                          <span className="text-[10px] font-mono text-neutral-400 border border-white/10 px-2 py-0.5 rounded">RXP-03</span>
+                                        </div>
+                                        <div>
+                                          <h4 className="text-lg font-bold uppercase tracking-tight mb-2">HYPER DECK</h4>
+                                          <p className="text-xs text-neutral-400 font-mono">Continuous infinite cycle</p>
+                                        </div>
+                                      </Card>
+                                    </CardSwap>
+                                  </div>
+                                </div>
+                              )}
+
+                              {comp.id === 'physics-lanyard' && (
+                                <div className="absolute inset-0 w-full h-full">
+                                  <Lanyard 
+                                    position={[0, 0, 20]}
+                                    gravity={[0, -40, 0]}
+                                    lanyardWidth={1.2}
+                                    imageFit="cover"
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'spiral-background' && (
+                                <div className="absolute inset-0 w-full h-full">
+                                  <SpiralAnimation />
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <div className="text-center p-8 relative z-10 flex flex-col items-center justify-center max-w-sm">
+                              <span className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-4">
+                                <Cpu className="w-6 h-6 text-purple-400" />
+                              </span>
+                              <h4 className="text-white font-bold text-lg mb-2">Canvas Sandbox Sandboxed</h4>
+                              <p className="text-xs text-neutral-400 leading-relaxed mb-6">
+                                To maximize performance and prevent WebGL context overload, this graphic is suspended. Click to mount this simulation.
+                              </p>
+                              <button
+                                onClick={() => setMountedSandbox(prev => ({ ...prev, [comp.id]: true }))}
+                                className="bg-purple-600 hover:bg-purple-700 text-white font-mono text-xs px-6 py-2.5 rounded-full uppercase tracking-wider font-bold flex items-center gap-2"
+                              >
+                                <Play className="w-3.5 h-3.5 fill-current" /> Load Interactive Sandbox
+                              </button>
+                            </div>
+                          )}
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key="code-tab"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          className="w-full h-full p-8 pt-20 font-mono text-xs overflow-y-auto bg-[#0a0a0a] text-neutral-300 select-all scrollbar-thin"
+                        >
+                          <div className="absolute top-16 right-4">
+                            <button
+                              onClick={() => handleCopyCode(comp.id, comp.codeSnippet)}
+                              className="bg-white/10 border border-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-[10px] font-mono text-white flex items-center gap-1.5 font-bold transition-all"
+                            >
+                              {copiedId === comp.id ? (
+                                <>
+                                  <Check className="w-3.5 h-3.5 text-emerald-400" /> Copied!
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3.5 h-3.5" /> Copy Code
+                                </>
+                              )}
+                            </button>
+                          </div>
+                          <pre className="p-4 rounded-xl bg-black/60 border border-white/5 whitespace-pre-wrap leading-relaxed select-text">
+                            <code>{comp.codeSnippet}</code>
+                          </pre>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </div>
+
+                {/* Sidebar controls / info panel - 4 cols */}
+                <div className="lg:col-span-4 p-8 flex flex-col justify-between bg-white h-auto lg:h-[550px]">
+                  <div>
+                    <h3 className="text-2xl font-black italic tracking-tight uppercase text-neutral-900 mb-3">
+                      {comp.title}
+                    </h3>
+                    <p className="text-neutral-500 text-xs md:text-sm leading-relaxed mb-6">
+                      {comp.description}
+                    </p>
+
+                    {/* Parameters / Adjustment Controls */}
+                    {comp.controls.length > 0 && (
+                      <div className="border-t border-neutral-100 pt-6 mt-6">
+                        <div className="flex items-center gap-2 mb-4">
+                          <Sliders className="w-4 h-4 text-purple-600" />
+                          <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-800">
+                            Adjust Parameters
+                          </h4>
+                        </div>
+                        <div className="space-y-4">
+                          {comp.controls.map(ctrl => (
+                            <div key={ctrl.key} className="space-y-1.5">
+                              <label className="text-[10px] font-mono font-bold uppercase tracking-wide text-neutral-500 flex justify-between">
+                                <span>{ctrl.label}</span>
+                                {ctrl.type === 'number' && (
+                                  <span className="text-purple-600">{state[ctrl.key]}</span>
+                                )}
+                              </label>
+
+                              {ctrl.type === 'text' && (
+                                <input
+                                  type="text"
+                                  value={state[ctrl.key]}
+                                  onChange={e => handleControlChange(comp.id, ctrl.key, e.target.value)}
+                                  className="w-full bg-neutral-100 border border-neutral-200 text-neutral-800 px-3 py-2 rounded-lg text-[11px] font-mono focus:outline-none focus:ring-1 focus:ring-purple-500"
+                                />
+                              )}
+
+                              {ctrl.type === 'number' && (
+                                <input
+                                  type="range"
+                                  min={ctrl.min}
+                                  max={ctrl.max}
+                                  step={ctrl.step}
+                                  value={state[ctrl.key]}
+                                  onChange={e => handleControlChange(comp.id, ctrl.key, parseFloat(e.target.value))}
+                                  className="w-full accent-purple-600 h-1 bg-neutral-100 rounded-lg cursor-pointer"
+                                />
+                              )}
+
+                              {ctrl.type === 'boolean' && (
+                                <button
+                                  onClick={() => handleControlChange(comp.id, ctrl.key, !state[ctrl.key])}
+                                  className={`px-4 py-2 rounded-lg text-[10px] font-mono uppercase tracking-widest font-bold border transition-all ${
+                                    state[ctrl.key]
+                                      ? 'bg-purple-50 border-purple-200 text-purple-600'
+                                      : 'bg-neutral-50 border-neutral-200 text-neutral-500'
+                                  }`}
+                                >
+                                  {state[ctrl.key] ? 'ENABLED' : 'DISABLED'}
+                                </button>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="border-t border-neutral-100 pt-6 flex justify-between items-center mt-6">
+                    <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
+                      PERFORMANCE: {comp.isCanvasHeavy ? 'GPU BOUND' : 'DOM FLUID'}
+                    </span>
+                    {comp.isCanvasHeavy && isSandboxMounted && (
+                      <button
+                        onClick={() => setMountedSandbox(prev => ({ ...prev, [comp.id]: false }))}
+                        className="text-neutral-400 hover:text-neutral-800 text-[10px] font-mono uppercase tracking-widest font-bold flex items-center gap-1"
+                        title="Suspend to save CPU/GPU cycles"
+                      >
+                        <Pause className="w-3 h-3" /> Suspend
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Dynamic Terminal Call to Action for User Prompts */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mt-32 p-12 bg-[#09090b] border border-neutral-800 rounded-[3rem] shadow-2xl relative overflow-hidden"
+        >
+          <div className="absolute top-0 right-0 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-violet-600/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+          
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-7">
+              <div className="flex items-center gap-2.5 mb-6">
+                <span className="w-3 h-3 rounded-full bg-red-500" />
+                <span className="w-3 h-3 rounded-full bg-yellow-500" />
+                <span className="w-3 h-3 rounded-full bg-green-500" />
+                <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-[0.2em] ml-2">AWAITING DIRECTIVES</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tighter uppercase italic">
+                PROMPT <span className="text-purple-500/40">NEW COMPONENTS</span>
+              </h2>
+              <p className="text-neutral-400 text-sm md:text-base leading-relaxed mb-8 max-w-xl">
+                This laboratory page is entirely dynamically generated! Just ask me in the chat sidebar to add a new custom UI component, card widget, or physics asset. Try something like:
+              </p>
+              
+              <ul className="space-y-3 font-mono text-xs text-neutral-300">
+                <li className="flex items-center gap-3 bg-neutral-900/50 border border-neutral-800/60 p-3 rounded-xl hover:border-purple-500/30 hover:bg-neutral-900 transition-all cursor-pointer">
+                  <span className="text-purple-400 font-bold">$</span>
+                  <span>"Add an interactive visual audio frequency wave bar widget"</span>
+                </li>
+                <li className="flex items-center gap-3 bg-neutral-900/50 border border-neutral-800/60 p-3 rounded-xl hover:border-purple-500/30 hover:bg-neutral-900 transition-all cursor-pointer">
+                  <span className="text-purple-400 font-bold">$</span>
+                  <span>"Create a custom Neomorphic dashboard controller with dials"</span>
+                </li>
+                <li className="flex items-center gap-3 bg-neutral-900/50 border border-neutral-800/60 p-3 rounded-xl hover:border-purple-500/30 hover:bg-neutral-900 transition-all cursor-pointer">
+                  <span className="text-purple-400 font-bold">$</span>
+                  <span>"Add a premium particles canvas background preset with wind physics"</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-5 h-full flex flex-col justify-center items-center p-8 bg-neutral-950 border border-neutral-800 rounded-2xl relative">
+              <Terminal className="w-16 h-16 text-purple-500 mb-6 animate-pulse" />
+              <div className="text-center font-mono text-xs">
+                <span className="text-neutral-400 font-bold">CON_SYS_LISTENING</span>
+                <p className="text-[10px] text-neutral-500 uppercase tracking-widest mt-1">DIRECT PORTAL CONNECTED</p>
+                
+                <div className="mt-6 border-t border-neutral-800 pt-6">
+                  <span className="bg-neutral-900 border border-neutral-800 text-purple-400 px-4 py-1.5 rounded-full font-bold uppercase tracking-widest text-[9px]">
+                    READY FOR PROMPTS
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+};

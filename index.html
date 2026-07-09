@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANSH9BOSS - Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "framer-motion": "https://esm.sh/framer-motion@11.11.17?external=react",
+    "motion/react": "https://esm.sh/framer-motion@11.11.17?external=react",
+    "clsx": "https://esm.sh/clsx@2.1.1",
+    "tailwind-merge": "https://esm.sh/tailwind-merge@2.5.4",
+    "@radix-ui/react-slot": "https://esm.sh/@radix-ui/react-slot@1.1.0?external=react",
+    "class-variance-authority": "https://esm.sh/class-variance-authority@0.7.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.454.0?external=react",
+    "@tabler/icons-react": "https://esm.sh/@tabler/icons-react@3.19.0?external=react",
+    "@tsparticles/react": "https://esm.sh/@tsparticles/react@3.0.0?external=react",
+    "@tsparticles/engine": "https://esm.sh/@tsparticles/engine@3.1.0",
+    "@tsparticles/slim": "https://esm.sh/@tsparticles/slim@3.1.0",
+    "simplex-noise": "https://esm.sh/simplex-noise@4.0.3",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "motion/": "https://esm.sh/motion@^12.34.0/"
+  }
+}
+</script>
+    <script>
+      window.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              border: "hsl(var(--border, 240 5.9% 90%))",
+              background: "hsl(var(--background, 0 0% 100%))",
+              foreground: "hsl(var(--foreground, 240 10% 3.9%))",
+              muted: {
+                DEFAULT: "hsl(var(--muted, 240 4.8% 95.9%))",
+                foreground: "hsl(var(--muted-foreground, 240 3.8% 46.1%))",
+              },
+            },
+            animation: {
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'shimmer': 'shimmer 2s linear infinite',
+              'orbit': 'orbit 10s linear infinite',
+              'spotlight': 'spotlight 2s ease .75s 1 forwards',
+              'shine': 'shine var(--duration) infinite linear',
+              'marquee': 'marquee var(--duration, 30s) linear infinite',
+              'marquee-reverse': 'marquee-reverse var(--duration, 30s) linear infinite',
+            },
+            keyframes: {
+              shimmer: {
+                '0%': { backgroundPosition: '-200% 0' },
+                '100%': { backgroundPosition: '200% 0' },
+              },
+              orbit: {
+                '0%': { transform: 'rotate(0deg) translateX(20px) rotate(0deg)' },
+                '100%': { transform: 'rotate(360deg) translateX(20px) rotate(-360deg)' }
+              },
+              spotlight: {
+                "0%": {
+                  opacity: 0,
+                  transform: "translate(-72%, -62%) scale(0.5)",
+                },
+                "100%": {
+                  opacity: 1,
+                  transform: "translate(-50%,-40%) scale(1)",
+                },
+              },
+              shine: {
+                "0%": { "background-position": "0% 0%" },
+                "50%": { "background-position": "100% 100%" },
+                to: { "background-position": "0% 0%" },
+              },
+              marquee: {
+                to: { transform: 'translateX(-50%)' }
+              },
+              'marquee-reverse': {
+                from: { transform: 'translateX(-50%)' },
+                to: { transform: 'translateX(0%)' }
+              }
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --background: 0 0% 100%;
+        --foreground: 240 10% 3.9%;
+        --muted: 240 4.8% 95.9%;
+        --muted-foreground: 240 3.8% 46.1%;
+        --border: 240 5.9% 90%;
+        --sky-400: #38bdf8;
+        --sky-500: #0ea5e9;
+        --color-primary: #6366f1;
+        --color-dark: #131313;
+        --color-neutral-100: #f5f5f5;
+        --color-neutral-200: #e5e5e5;
+        --color-neutral-300: #d4d4d4;
+        --color-neutral-800: #262626;
+        --size-container: 1400px;
+        --container-padding: 2em;
+        --section-padding: 4em;
+        --gap: 1.5em;
+        --cubic-default: cubic-bezier(0.65, 0.05, 0, 1);
+      }
+      .dark {
+        --background: 240 10% 3.9%;
+        --foreground: 0 0% 98%;
+        --muted: 240 3.7% 15.9%;
+        --muted-foreground: 240 5% 64.9%;
+        --border: 240 3.7% 15.9%;
+      }
+      body {
+        margin: 0;
+        background-color: #ffffff;
+        overflow-x: hidden;
+        color: #171717;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .bg-grid-white {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='black' stroke-opacity='0.03'%3E%3Cpath d='M0 .5H31.5V32'/%3E%3C/svg%3E");
+      }
+
+      /* Kinetic Navigation Styles */
+      .bg-shape {
+        opacity: 0;
+        transition: opacity 0.5s var(--cubic-default);
+      }
+      .bg-shape.active {
+        opacity: 1;
+      }
+      .nav-link-text {
+        transition: all 0.5s var(--cubic-default);
+      }
+      .menu-list-item:hover .nav-link-text {
+        transform: translateX(30px) skewX(-10deg);
+        color: #7c3aed;
+      }
+      .backdrop-layer {
+        transform: translateX(101%);
+      }
+      .fullscreen-menu-container {
+        pointer-events: none;
+      }
+      .nav-overlay-wrapper[data-nav="open"] {
+        pointer-events: auto;
+      }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="light bg-white text-neutral-900 font-sans">
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

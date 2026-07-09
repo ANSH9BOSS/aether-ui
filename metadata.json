@@ -1,0 +1,7 @@
+
+{
+  "name": "Aether UI/UX Library",
+  "description": "A premium, high-fidelity interactive React + Tailwind CSS component library featuring physics-based modules, WebGL ASCII filters, dither shaders, and creative design animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
