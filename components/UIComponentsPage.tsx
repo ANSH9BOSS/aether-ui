@@ -42,6 +42,7 @@ import CollectionSurfer from './ui/collection-surfer';
 import GithubCalendar from './ui/github-calendar';
 import MusicPlayer from './ui/music-player';
 import ScrollSplitCard from './ui/scroll-split-card';
+import Signature from './ui/signature';
 
 interface UIComponentDefinition {
   id: string;
@@ -360,11 +361,25 @@ const UI_COMPONENTS_DATA: UIComponentDefinition[] = [
   {
     id: 'scroll-split-card',
     title: 'Scroll Split Card Panel',
-    description: 'A scroll-driven interactive card component separating into three individual panels and flipping 180 degrees to reveal text values.',
+    description: 'A scroll-driven interactive card component separating into three individual panels and flipping 185 degrees to reveal text values.',
     category: 'Interactives',
     difficulty: 'Advanced',
     controls: [],
     codeSnippet: `import ScrollSplitCard from './ui/scroll-split-card';\n\nexport default function App() {\n  return (\n    <ScrollSplitCard\n      imageSrc="https://images.unsplash.com/photo-1773058373644-74e4120bfc77?q=80&w=1000"\n      cards={[\n        { title: "Left Tab", description: "First panel content.", bgColor: "#e2e2e2", textColor: "#111" },\n        { title: "Center Tab", description: "Second panel content.", bgColor: "#1a5bcf", textColor: "#fff" },\n        { title: "Right Tab", description: "Third panel content.", bgColor: "#1c1c1c", textColor: "#fff" }\n      ]}\n    />\n  );\n}`,
+    isCanvasHeavy: false,
+  },
+  {
+    id: 'signature',
+    title: 'Signature Generator',
+    description: 'An elegant vector signature rendering and masking component drawing shapes from loaded font glyphs using opentype.js.',
+    category: 'Text Effects',
+    difficulty: 'Elite',
+    controls: [
+      { label: 'Signature Text', type: 'text', key: 'text', defaultValue: 'ANSH9BOSS' },
+      { label: 'Font Size (px)', type: 'number', key: 'fontSize', min: 24, max: 72, step: 2, defaultValue: 40 },
+      { label: 'Draw Speed (sec)', type: 'number', key: 'duration', min: 0.5, max: 4, step: 0.2, defaultValue: 1.5 }
+    ],
+    codeSnippet: `import Signature from './ui/signature';\n\nexport default function App() {\n  return (\n    <Signature \n      text="ANSH9BOSS"\n      fontSize={40}\n      duration={1.5}\n    />\n  );\n}`,
     isCanvasHeavy: false,
   }
 ];
@@ -813,14 +828,25 @@ export const UIComponentsPage = () => {
                               )}
 
                               {comp.id === 'scroll-split-card' && (
-                                <div className="absolute inset-0 w-full h-full overflow-y-auto">
-                                  <ScrollSplitCard 
-                                    imageSrc="https://images.unsplash.com/photo-1773058373644-74e4120bfc77?q=80&w=1000"
-                                    cards={[
-                                      { title: "Going Zero to One", description: "If you're navigating a new business... breaking into a new market.", bgColor: "#e2e2e2", textColor: "#111" },
-                                      { title: "Scaling from One to N", description: "If you've achieved Product/Market Fit...", bgColor: "#1a5bcf", textColor: "#fff" },
-                                      { title: "Need Quick Solutions", description: "If you know exactly what you want and need...", bgColor: "#1c1c1c", textColor: "#fff" }
-                                    ]}
+                                  <div className="absolute inset-0 w-full h-full overflow-y-auto">
+                                    <ScrollSplitCard 
+                                      imageSrc="https://images.unsplash.com/photo-1773058373644-74e4120bfc77?q=80&w=1000"
+                                      cards={[
+                                        { title: "Going Zero to One", description: "If you're navigating a new business... breaking into a new market.", bgColor: "#e2e2e2", textColor: "#111" },
+                                        { title: "Scaling from One to N", description: "If you've achieved Product/Market Fit...", bgColor: "#1a5bcf", textColor: "#fff" },
+                                        { title: "Need Quick Solutions", description: "If you know exactly what you want and need...", bgColor: "#1c1c1c", textColor: "#fff" }
+                                      ]}
+                                    />
+                                  </div>
+                              )}
+
+                              {comp.id === 'signature' && (
+                                <div className="w-full h-full flex items-center justify-center p-6 bg-neutral-950 border border-neutral-900 rounded-3xl">
+                                  <Signature 
+                                    text={state.text || 'ANSH9BOSS'}
+                                    fontSize={state.fontSize || 40}
+                                    duration={state.duration || 1.5}
+                                    color="#c084fc"
                                   />
                                 </div>
                               )}
