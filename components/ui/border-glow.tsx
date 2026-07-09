@@ -1,13 +1,13 @@
-import React, { useRef, useCallback, useEffect, ReactNode, CSSProperties } from 'react';
+import React, { useRef, useCallback, useEffect } from 'react';
 import './border-glow.css';
 
-interface ParseHSLResult {
+interface HSL {
   h: number;
   s: number;
   l: number;
 }
 
-function parseHSL(hslStr: string): ParseHSLResult {
+function parseHSL(hslStr: string): HSL {
   const match = hslStr.match(/([\d.]+)\s*([\d.]+)%?\s*([\d.]+)%?/);
   if (!match) return { h: 40, s: 80, l: 80 };
   return { h: parseFloat(match[1]), s: parseFloat(match[2]), l: parseFloat(match[3]) };
@@ -39,7 +39,10 @@ function buildGradientVars(colors: string[]): Record<string, string> {
   return vars;
 }
 
-interface AnimateValueProps {
+function easeOutCubic(x: number): number { return 1 - Math.pow(1 - x, 3); }
+function easeInCubic(x: number): number { return x * x * x; }
+
+interface AnimateProps {
   start?: number;
   end?: number;
   duration?: number;
@@ -49,10 +52,7 @@ interface AnimateValueProps {
   onEnd?: () => void;
 }
 
-function easeOutCubic(x: number) { return 1 - Math.pow(1 - x, 3); }
-function easeInCubic(x: number) { return x * x * x; }
-
-function animateValue({ start = 0, end = 100, duration = 1000, delay = 0, ease = easeOutCubic, onUpdate, onEnd }: AnimateValueProps) {
+function animateValue({ start = 0, end = 100, duration = 1000, delay = 0, ease = easeOutCubic, onUpdate, onEnd }: AnimateProps) {
   const t0 = performance.now() + delay;
   function tick() {
     const elapsed = performance.now() - t0;
@@ -65,7 +65,7 @@ function animateValue({ start = 0, end = 100, duration = 1000, delay = 0, ease =
 }
 
 export interface BorderGlowProps {
-  children: ReactNode;
+  children?: React.ReactNode;
   className?: string;
   edgeSensitivity?: number;
   glowColor?: string;
@@ -145,15 +145,15 @@ export const BorderGlow = ({
     card.classList.add('sweep-active');
     card.style.setProperty('--cursor-angle', `${angleStart}deg`);
 
-    animateValue({ duration: 500, onUpdate: v => card.style.setProperty('--edge-proximity', v.toFixed(3)) });
+    animateValue({ duration: 500, onUpdate: v => card.style.setProperty('--edge-proximity', `${v}`) });
     animateValue({ ease: easeInCubic, duration: 1500, end: 50, onUpdate: v => {
-      card.style.setProperty('--cursor-angle', `${((angleEnd - angleStart) * (v / 100) + angleStart).toFixed(3)}deg`);
+      card.style.setProperty('--cursor-angle', `${(angleEnd - angleStart) * (v / 100) + angleStart}deg`);
     }});
     animateValue({ ease: easeOutCubic, delay: 1500, duration: 2250, start: 50, end: 100, onUpdate: v => {
-      card.style.setProperty('--cursor-angle', `${((angleEnd - angleStart) * (v / 100) + angleStart).toFixed(3)}deg`);
+      card.style.setProperty('--cursor-angle', `${(angleEnd - angleStart) * (v / 100) + angleStart}deg`);
     }});
     animateValue({ ease: easeInCubic, delay: 2500, duration: 1500, start: 100, end: 0,
-      onUpdate: v => card.style.setProperty('--edge-proximity', v.toFixed(3)),
+      onUpdate: v => card.style.setProperty('--edge-proximity', `${v}`),
       onEnd: () => card.classList.remove('sweep-active'),
     });
   }, [animated]);
@@ -167,14 +167,14 @@ export const BorderGlow = ({
       className={`border-glow-card ${className}`}
       style={{
         '--card-bg': backgroundColor,
-        '--edge-sensitivity': String(edgeSensitivity),
+        '--edge-sensitivity': `${edgeSensitivity}`,
         '--border-radius': `${borderRadius}px`,
         '--glow-padding': `${glowRadius}px`,
-        '--cone-spread': String(coneSpread),
-        '--fill-opacity': String(fillOpacity),
+        '--cone-spread': `${coneSpread}`,
+        '--fill-opacity': `${fillOpacity}`,
         ...glowVars,
         ...buildGradientVars(colors),
-      } as CSSProperties}
+      } as React.CSSProperties}
     >
       <span className="edge-light" />
       <div className="border-glow-inner">
