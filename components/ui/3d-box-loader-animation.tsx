@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Loader = () => {
+const Loader = ({ backgroundColor = '#e5e7eb' }: { backgroundColor?: string }) => {
   const loaderCss = `
     .loader {
       --duration: 3s;
@@ -27,7 +27,7 @@ const Loader = () => {
       right: 32%;
       bottom: -11px;
       /* This background color is crucial for the masking effect and must match the page background */
-      background: #e5e7eb; 
+      background: var(--bg, #e5e7eb); 
       transform: translateZ(200px) rotate(var(--r));
       animation: mask var(--duration) linear forwards infinite;
     }
@@ -155,7 +155,7 @@ const Loader = () => {
   return (
     <>
       <style>{loaderCss}</style>
-      <div className="loader">
+      <div className="loader" style={{ '--bg': backgroundColor } as React.CSSProperties}>
         {boxes.map(i => (
           <div key={i} className={`box box${i}`}>
             <div></div>

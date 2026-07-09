@@ -290,7 +290,7 @@ export const UIComponentsPage = () => {
                               {/* DYNAMIC COMPONENT RESOLUTION */}
                               {comp.id === '3d-box-loader' && (
                                 <div className="scale-75 md:scale-90 transform-gpu flex items-center justify-center">
-                                  <Loader />
+                                  <Loader backgroundColor="#0a0a0a" />
                                 </div>
                               )}
 

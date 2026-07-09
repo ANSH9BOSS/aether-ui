@@ -23,6 +23,7 @@ export function GooeyText({
   const text2Ref = React.useRef<HTMLSpanElement>(null);
 
   React.useEffect(() => {
+    if (!texts || texts.length === 0) return;
     let textIndex = texts.length - 1;
     let time = new Date();
     let morph = 0;
