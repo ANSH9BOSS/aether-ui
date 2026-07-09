@@ -56,7 +56,7 @@ function App() {
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Code2 className="w-6 h-6 text-purple-600" />
-              <span className="text-xl font-black tracking-tighter text-neutral-900 uppercase italic">Aether UI</span>
+              <span className="text-xl font-black tracking-tighter text-neutral-900 uppercase italic">Aethr Ui</span>
               <span className="hidden sm:inline-block text-[10px] font-mono font-bold uppercase tracking-widest text-purple-600 bg-purple-50 border border-purple-100 px-2 py-0.5 rounded-full">
                 Creative Lab v1.0
               </span>
@@ -102,11 +102,11 @@ function App() {
           >
             <UIComponentsPage />
             <Footer 
-              brandName="AETHER UI" 
+              brandName="Aethr Ui" 
               brandDescription="A premium aesthetic-focused React + Tailwind UI component library featuring WebGL shaders, rigid-body physics, and kinetic animation layers." 
               socialLinks={socialLinks} 
               navLinks={navLinks} 
-              creatorName="Aether Design Core" 
+              creatorName="Aethr Design Core" 
               creatorUrl="https://github.com" 
               brandIcon={<Code2 className="w-8 sm:w-10 md:w-14 h-8 sm:h-10 md:h-14 text-purple-600 drop-shadow-lg" />} 
             />

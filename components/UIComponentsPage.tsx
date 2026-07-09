@@ -89,7 +89,7 @@ const UI_COMPONENTS_DATA: UIComponentDefinition[] = [
     category: 'Text Effects',
     difficulty: 'Elite',
     controls: [
-      { label: 'Text string', type: 'text', key: 'text', defaultValue: 'AETHER' },
+      { label: 'Text string', type: 'text', key: 'text', defaultValue: 'Aethr Ui' },
       { label: 'Wave distortion', type: 'boolean', key: 'enableWaves', defaultValue: true },
     ],
     codeSnippet: `import { ASCIIText } from './ui/ascii-text';\n\nexport default function App() {\n  return (\n    <div className="relative w-full h-80 bg-black overflow-hidden">\n      <ASCIIText \n        text="PORTFOLIO"\n        enableWaves={true}\n        asciiFontSize={8}\n      />\n    </div>\n  );\n}`,
@@ -331,7 +331,7 @@ export const UIComponentsPage = () => {
                               {comp.id === 'ascii-text' && (
                                 <div className="absolute inset-0 w-full h-full">
                                   <ASCIIText 
-                                    text={state.text || 'AETHER'}
+                                    text={state.text || 'Aethr Ui'}
                                     enableWaves={state.enableWaves}
                                     asciiFontSize={7}
                                     textFontSize={160}
