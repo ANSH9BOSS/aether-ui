@@ -33,6 +33,7 @@ import { LetterCascade } from './ui/letter-cascade';
 import { TextRepel } from './ui/text-repel';
 import KineticTextReveal from './ui/kinetic-text-reveal';
 import CursorDrivenParticleTypography from './ui/cursor-driven-particle-typography';
+import StickyScrollCards from './ui/sticky-scroll-cards';
 
 interface UIComponentDefinition {
   id: string;
@@ -245,6 +246,18 @@ const UI_COMPONENTS_DATA: UIComponentDefinition[] = [
     ],
     codeSnippet: `import CursorDrivenParticleTypography from './ui/cursor-driven-particle-typography';\n\nexport default function App() {\n  return (\n    <div className="w-full h-[400px] relative bg-black">\n      <CursorDrivenParticleTypography\n        text="Aether"\n        fontSize={120}\n        particleSize={1.5}\n        dispersionStrength={15}\n      />\n    </div>\n  );\n}`,
     isCanvasHeavy: true,
+  },
+  {
+    id: 'sticky-scroll-cards',
+    title: 'Sticky Scroll Stack Cards',
+    description: 'A stacked cards layout leveraging smooth Lenis scroll and Framer Motion parallax translations.',
+    category: 'Interactives',
+    difficulty: 'Advanced',
+    controls: [
+      { label: 'Hint Text', type: 'text', key: 'hint', defaultValue: 'scroll to explore' }
+    ],
+    codeSnippet: `import StickyScrollCards from './ui/sticky-scroll-cards';\n\nexport default function App() {\n  return (\n    <StickyScrollCards\n      hint="scroll to explore"\n    />\n  );\n}`,
+    isCanvasHeavy: false,
   }
 ];
 
@@ -608,6 +621,14 @@ export const UIComponentsPage = () => {
                                     particleSize={state.particleSize}
                                     dispersionStrength={state.dispersionStrength}
                                     color="#a78bfa"
+                                  />
+                                </div>
+                              )}
+
+                              {comp.id === 'sticky-scroll-cards' && (
+                                <div className="absolute inset-0 w-full h-full overflow-y-auto">
+                                  <StickyScrollCards 
+                                    hint={state.hint}
                                   />
                                 </div>
                               )}
