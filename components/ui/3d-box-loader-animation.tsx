@@ -5,9 +5,9 @@ const Loader = ({ backgroundColor = '#e5e7eb' }: { backgroundColor?: string }) =
     .loader {
       --duration: 3s;
       /* Updated the color variables to use black and dark gray */
-      --primary: rgba(0, 0, 0, 1);
-      --primary-light: #333333;
-      --primary-rgba: rgba(0, 0, 0, 0);
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --primary-rgba: rgba(124, 58, 237, 0);
       width: 200px;
       height: 320px;
       position: relative;
