@@ -150,12 +150,14 @@ function Card({
 }) {
     const ref = useRef<HTMLDivElement>(null);
 
-    const distance = useTransform([mouseX, mouseY, scrollSpring], ([x, y]) => {
+    const distance = useTransform([mouseX, mouseY, scrollSpring], (values) => {
         if (!ref.current || variant === "simple") return 200;
         const rect = ref.current.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
-        const dist = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
+        const xVal = Number(values[0]);
+        const yVal = Number(values[1]);
+        const dist = Math.sqrt(Math.pow(xVal - centerX, 2) + Math.pow(yVal - centerY, 2));
         return dist;
     });
 

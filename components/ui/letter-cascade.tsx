@@ -2,7 +2,6 @@
 
 import { cn } from "@/lib/utils";
 import {
-    type AnimationOptions,
     motion,
     stagger,
     useAnimate,
@@ -48,12 +47,12 @@ export function LetterCascade({
         if (blocked) return;
         setBlocked(true);
 
-        const merge = (base: AnimationOptions): AnimationOptions => ({
+        const merge = (base: any): any => ({
             ...base,
             delay: stagger(staggerDuration, { from: staggerFrom }),
         });
 
-        const spring: AnimationOptions = {
+        const spring: any = {
             type: "spring",
             stiffness,
             damping,

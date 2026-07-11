@@ -61,7 +61,7 @@ class LanyardErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       );
     }
 
-    return this.state.children;
+    return this.props.children;
   }
 }
 
